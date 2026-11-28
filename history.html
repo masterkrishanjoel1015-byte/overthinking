@@ -1,0 +1,37 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Mood History</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<header class="navbar">
+    <div class="logo">📊 Mood History</div>
+    <nav>
+        <a href="dashboard.html">Dashboard</a>
+        <a href="mood.html">Daily Emotions</a>
+        <a href="index.html">Home</a>
+    </nav>
+</header>
+
+<main class="page-container">
+    <h1>Your Emotional Journey 🌙</h1>
+    <p>Review your saved daily emotions.</p>
+
+    <input type="date" id="historyDate"
+           onchange="filterMoodHistory()">
+
+    <button class="outline-button" onclick="loadMoodHistory()">
+        Show All
+    </button>
+
+    <div id="moodHistoryList"></div>
+</main>
+
+<script src="script.js"></script>
+</body>
+</html>

@@ -1,0 +1,57 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Daily Journal</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<header class="navbar">
+    <div class="logo">📝 My Daily Journal</div>
+    <nav>
+        <a href="dashboard.html">Dashboard</a>
+        <a href="mood.html">Mood</a>
+        <a href="index.html">Home</a>
+    </nav>
+</header>
+
+<main class="page-container">
+    <div class="content-card">
+        <h1>Write Your Thoughts 🌸</h1>
+        <p>This is your personal space. Express yourself freely.</p>
+
+        <label>Journal Title</label>
+        <input type="text" id="journalTitle"
+               placeholder="Give your entry a title">
+
+        <label>How was your day?</label>
+        <select id="journalFeeling">
+            <option value="Happy">😊 Happy</option>
+            <option value="Calm">😌 Calm</option>
+            <option value="Sad">😢 Sad</option>
+            <option value="Anxious">😟 Anxious</option>
+            <option value="Excited">🤩 Excited</option>
+            <option value="Tired">😴 Tired</option>
+        </select>
+
+        <label>Your Journal</label>
+        <textarea id="journalContent" rows="8"
+        placeholder="Dear Diary, today I feel..."></textarea>
+
+        <button class="gold-button" onclick="saveJournal()">
+            Save Journal ✨
+        </button>
+
+        <p id="journalMessage"></p>
+    </div>
+
+    <h2>My Previous Journals</h2>
+    <div id="journalList"></div>
+</main>
+
+<script src="script.js"></script>
+</body>
+</html>

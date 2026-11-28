@@ -1,0 +1,54 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Admin Dashboard</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<header class="navbar">
+    <div class="logo">👑 Admin Dashboard</div>
+    <nav>
+        <a href="index.html">Home</a>
+        <button onclick="adminLogout()" class="nav-button">Logout</button>
+    </nav>
+</header>
+
+<main class="page-container">
+    <h1>Administrator Control Panel</h1>
+    <p>Manage and review registered application users.</p>
+
+    <div class="stats-grid">
+        <div class="feature-card">
+            <h3>👥 Total Users</h3>
+            <h2 id="adminUserCount">0</h2>
+        </div>
+
+        <div class="feature-card">
+            <h3>😊 Mood Entries</h3>
+            <h2 id="adminMoodCount">0</h2>
+        </div>
+
+        <div class="feature-card">
+            <h3>📝 Journal Entries</h3>
+            <h2 id="adminJournalCount">0</h2>
+        </div>
+    </div>
+
+    <h2>Registered Users</h2>
+    <input type="search" id="adminSearch"
+           placeholder="Search users..."
+           oninput="loadAdminUsers()">
+
+    <div id="adminUserList"></div>
+
+    <h2>User Activity History</h2>
+    <div id="adminHistory"></div>
+</main>
+
+<script src="script.js"></script>
+</body>
+</html>

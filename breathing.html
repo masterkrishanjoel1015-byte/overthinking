@@ -1,0 +1,59 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Breathing Exercise</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<header class="navbar">
+    <div class="logo">🧘 Breathing Space</div>
+    <nav>
+        <a href="dashboard.html">Dashboard</a>
+        <a href="index.html">Home</a>
+    </nav>
+</header>
+
+<main class="page-container">
+    <div class="content-card breathing-card">
+        <h1>Find Your Inner Peace 🌸</h1>
+        <p>Take a moment to relax and breathe.</p>
+
+        <div class="breathing-circle" id="breathingCircle">
+            <span id="breathingText">Ready?</span>
+        </div>
+
+        <h2 id="breathingTimer">00:00</h2>
+
+        <label>Choose Duration</label>
+        <select id="breathingDuration">
+            <option value="30">30 Seconds</option>
+            <option value="50">50 Seconds</option>
+            <option value="60">1 Minutes</option>
+            <option value="300">5 Minutes</option>
+        </select>
+
+        <div class="button-group">
+            <button class="gold-button" onclick="startBreathing()">
+                Start
+            </button>
+
+            <button class="outline-button" onclick="pauseBreathing()">
+                Pause
+            </button>
+
+            <button class="outline-button" onclick="stopBreathing()">
+                Reset
+            </button>
+        </div>
+
+        <p>Follow the circle: breathe in, hold and breathe out.</p>
+    </div>
+</main>
+
+<script src="script.js"></script>
+</body>
+</html>

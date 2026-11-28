@@ -1,0 +1,89 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Dashboard | Overthinking Helper</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<header class="navbar">
+    <div class="logo">🌌 My Universe</div>
+    <nav>
+        <a href="index.html">Home</a>
+        <a href="mood.html">Mood</a>
+        <a href="journal.html">Journal</a>
+        <a href="settings.html">Settings</a>
+        <button onclick="logoutUser()" class="nav-button">Logout</button>
+    </nav>
+</header>
+
+<main class="page-container">
+    <h1>Welcome, <span id="dashboardName">User</span> 🌸</h1>
+    <p>Your personal wellness dashboard.</p>
+
+    <div class="stats-grid">
+        <div class="feature-card">
+            <h3>😊 Mood Records</h3>
+            <h2 id="moodCount">0</h2>
+        </div>
+
+        <div class="feature-card">
+            <h3>📝 Journal Entries</h3>
+            <h2 id="journalCount">0</h2>
+        </div>
+
+        <div class="feature-card">
+            <h3>😴 Sleep Records</h3>
+            <h2 id="sleepCount">0</h2>
+        </div>
+    </div>
+
+    <h2>Explore Your Activities</h2>
+
+    <div class="feature-grid">
+        <a class="feature-card" href="mood.html">
+            <h3>😊 Daily Emotions</h3>
+            <p>Record today's mood.</p>
+        </a>
+
+        <a class="feature-card" href="history.html">
+            <h3>📊 Mood History</h3>
+            <p>Review your emotions.</p>
+        </a>
+
+        <a class="feature-card" href="journal.html">
+            <h3>📝 Daily Journal</h3>
+            <p>Write your thoughts.</p>
+        </a>
+
+        <a class="feature-card" href="sleep.html">
+            <h3>😴 Sleep Tracker</h3>
+            <p>Track your sleep.</p>
+        </a>
+
+        <a class="feature-card" href="breathing.html">
+            <h3>🧘 Breathing Exercise</h3>
+            <p>Take a peaceful break.</p>
+        </a>
+
+        <a class="feature-card" href="settings.html">
+            <h3>⚙️ Settings</h3>
+            <p>Manage your account.</p>
+        </a>
+    </div>
+
+    <section class="quote-section">
+        <h2>Today's Reminder ✨</h2>
+        <p id="dailyQuote">You deserve a peaceful moment today.</p>
+        <button class="gold-button" onclick="newQuote()">
+            New Motivation
+        </button>
+    </section>
+</main>
+
+<script src="script.js"></script>
+</body>
+</html>

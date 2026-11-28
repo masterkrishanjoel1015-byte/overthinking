@@ -1,0 +1,565 @@
+
+/* =========================================
+   OVERTHINKING HELPER
+   EMERALD GALAXY THEME
+   ========================================= */
+
+:root {
+    --green: #064d3b;
+    --dark: #031c19;
+    --gold: #e4c477;
+    --white: #fffdf5;
+    --rose: #e8a5b7;
+    --glass: rgba(5, 52, 42, 0.82);
+}
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+html {
+    scroll-behavior: smooth;
+}
+
+body {
+    min-height: 100vh;
+    font-family: 'Segoe UI', Arial, sans-serif;
+    color: var(--white);
+    background:
+        radial-gradient(ellipse at 15% 20%, rgba(0,130,90,.38), transparent 40%),
+        radial-gradient(ellipse at 85% 75%, rgba(210,150,100,.17), transparent 40%),
+        linear-gradient(135deg, #01130f, #064735, #031b18);
+    background-attachment: fixed;
+    overflow-x: hidden;
+    position: relative;
+}
+
+/* Galaxy stars */
+
+body::before {
+    content: "";
+    position: fixed;
+    inset: 0;
+    pointer-events: none;
+    z-index: -1;
+    background-image:
+        radial-gradient(2px 2px at 20% 30%, white 50%, transparent),
+        radial-gradient(2px 2px at 70% 20%, #f4d98c 50%, transparent),
+        radial-gradient(2px 2px at 40% 80%, white 50%, transparent),
+        radial-gradient(3px 3px at 90% 60%, #f4d98c 50%, transparent),
+        radial-gradient(2px 2px at 10% 90%, white 50%, transparent);
+    background-size: 240px 240px;
+    opacity: .65;
+    animation: stars 12s linear infinite;
+}
+
+@keyframes stars {
+    from { transform: translateY(0); }
+    to { transform: translateY(-120px); }
+}
+
+/* Sakura and rose decorative glow */
+
+body::after {
+    content: "🌸       ✨       🌹       ✨       🌸";
+    position: fixed;
+    bottom: 12px;
+    right: 15px;
+    opacity: .45;
+    font-size: 22px;
+    pointer-events: none;
+    z-index: 0;
+}
+
+/* Navigation */
+
+.navbar {
+    min-height: 75px;
+    padding: 16px 5%;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 15px;
+    background: rgba(1, 23, 18, .88);
+    border-bottom: 1px solid var(--gold);
+    position: sticky;
+    top: 0;
+    z-index: 100;
+    backdrop-filter: blur(15px);
+}
+
+.logo {
+    color: var(--gold);
+    font-size: 21px;
+    font-weight: bold;
+}
+
+nav {
+    display: flex;
+    align-items: center;
+    gap: 20px;
+}
+
+nav a {
+    color: white;
+    text-decoration: none;
+    transition: .3s;
+}
+
+nav a:hover {
+    color: var(--gold);
+}
+
+.menu-toggle {
+    display: none;
+    background: transparent;
+    color: white;
+    border: none;
+    font-size: 25px;
+}
+
+.nav-button {
+    background: var(--gold);
+    color: #17251d;
+    border: none;
+    border-radius: 25px;
+    padding: 10px 20px;
+    cursor: pointer;
+    font-weight: bold;
+    text-decoration: none;
+}
+
+/* Home hero */
+
+.hero {
+    min-height: 590px;
+    padding: 100px 8%;
+    display: flex;
+    align-items: center;
+    background:
+        linear-gradient(90deg, rgba(0,20,14,.95), rgba(0,35,24,.45)),
+        radial-gradient(circle at 80% 40%, #167455, transparent 55%);
+}
+
+.hero-content {
+    max-width: 700px;
+}
+
+.small-heading {
+    color: var(--gold);
+    letter-spacing: 4px;
+    margin-bottom: 20px;
+}
+
+.hero h1 {
+    font-size: clamp(40px, 7vw, 75px);
+    line-height: 1.12;
+    margin-bottom: 25px;
+}
+
+.hero h1 span {
+    color: var(--gold);
+}
+
+.hero-content > p:not(.small-heading) {
+    line-height: 1.8;
+    max-width: 570px;
+    color: #e4eee8;
+    margin-bottom: 30px;
+}
+
+.hero-buttons, .button-group {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 15px;
+}
+
+/* Buttons */
+
+.gold-button, .outline-button, .danger-button {
+    display: inline-block;
+    padding: 12px 24px;
+    border-radius: 30px;
+    cursor: pointer;
+    font-size: 15px;
+    font-weight: bold;
+    text-decoration: none;
+    transition: .3s;
+}
+
+.gold-button {
+    color: #15271d;
+    background: linear-gradient(135deg, #fff0b6, #d5a83d);
+    border: 1px solid #fff0b6;
+}
+
+.outline-button {
+    color: var(--gold);
+    border: 1px solid var(--gold);
+    background: transparent;
+}
+
+.danger-button {
+    background: #9c3043;
+    color: white;
+    border: none;
+    margin: 8px;
+}
+
+.gold-button:hover, .outline-button:hover {
+    transform: translateY(-3px);
+    box-shadow: 0 5px 25px rgba(226,192,110,.3);
+}
+
+.full-button {
+    width: 100%;
+    margin-top: 20px;
+}
+
+/* Sections */
+
+.features-section, .page-container {
+    padding: 65px 6%;
+    max-width: 1400px;
+    margin: auto;
+}
+
+.features-section > h2, .page-container > h2 {
+    text-align: center;
+    color: var(--gold);
+    margin-bottom: 15px;
+}
+
+.section-description {
+    text-align: center;
+    margin-bottom: 35px;
+    color: #d5e4dc;
+}
+
+/* Feature cards */
+
+.feature-grid, .stats-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+    gap: 22px;
+    margin: 30px 0;
+}
+
+.feature-card, .content-card, .auth-card {
+    background: var(--glass);
+    border: 1px solid rgba(228,196,119,.5);
+    border-radius: 20px;
+    padding: 27px;
+    box-shadow: 0 10px 30px rgba(0,0,0,.22);
+    backdrop-filter: blur(12px);
+}
+
+.feature-card {
+    text-decoration: none;
+    color: white;
+    transition: .3s;
+}
+
+.feature-card:hover {
+    transform: translateY(-7px);
+    border-color: var(--gold);
+    box-shadow: 0 12px 30px rgba(228,196,119,.15);
+}
+
+.feature-card h3 {
+    color: var(--gold);
+    margin: 12px 0;
+}
+
+.feature-card p {
+    line-height: 1.7;
+}
+
+.feature-card a {
+    display: inline-block;
+    margin-top: 15px;
+    color: var(--gold);
+    text-decoration: none;
+}
+
+.feature-icon {
+    font-size: 38px;
+}
+
+.stats-grid .feature-card {
+    text-align: center;
+}
+
+/* Quote */
+
+.quote-section {
+    margin: 40px 6%;
+    padding: 40px 20px;
+    text-align: center;
+    background: rgba(14,75,57,.7);
+    border: 1px solid var(--gold);
+    border-radius: 20px;
+}
+
+.quote-section h2 {
+    color: var(--gold);
+    margin-bottom: 20px;
+}
+
+.quote-section p {
+    line-height: 1.8;
+    margin-bottom: 20px;
+}
+
+/* Forms */
+
+.auth-container {
+    min-height: 100vh;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    padding: 30px 15px;
+}
+
+.auth-card {
+    width: 100%;
+    max-width: 440px;
+    text-align: center;
+}
+
+.auth-card h1, .content-card h1 {
+    color: var(--gold);
+    margin-bottom: 15px;
+}
+
+.auth-card form {
+    text-align: left;
+    margin-top: 25px;
+}
+
+label {
+    display: block;
+    color: var(--gold);
+    margin: 16px 0 8px;
+}
+
+input, textarea, select {
+    width: 100%;
+    padding: 13px;
+    background: rgba(0,15,12,.75);
+    color: white;
+    border: 1px solid rgba(228,196,119,.55);
+    border-radius: 10px;
+    outline: none;
+    font: inherit;
+}
+
+input:focus, textarea:focus, select:focus {
+    border-color: var(--gold);
+    box-shadow: 0 0 10px rgba(228,196,119,.2);
+}
+
+textarea {
+    resize: vertical;
+    margin-bottom: 15px;
+}
+
+select option {
+    background: #06392e;
+    color: white;
+}
+
+.auth-card p {
+    margin: 20px 0;
+    line-height: 1.6;
+}
+
+.auth-card a {
+    color: var(--gold);
+}
+
+.content-card {
+    max-width: 850px;
+    margin: 25px auto;
+}
+
+.content-card h2, .content-card h3 {
+    color: var(--gold);
+    margin: 20px 0;
+}
+
+.content-card p, .content-card li {
+    line-height: 1.8;
+}
+
+.content-card ul {
+    padding-left: 25px;
+}
+
+/* Mood buttons */
+
+.mood-options {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(120px, 1fr));
+    gap: 12px;
+    margin: 25px 0;
+}
+
+.mood-options button {
+    padding: 16px 8px;
+    border: 1px solid var(--gold);
+    border-radius: 15px;
+    background: rgba(5,65,48,.8);
+    color: white;
+    cursor: pointer;
+    font-size: 16px;
+    transition: .2s;
+}
+
+.mood-options button:hover, .mood-options button.selected {
+    background: var(--gold);
+    color: #13251c;
+}
+
+/* Saved records */
+
+.record-card {
+    background: var(--glass);
+    border: 1px solid var(--gold);
+    border-radius: 14px;
+    padding: 20px;
+    margin: 15px 0;
+    overflow-wrap: anywhere;
+}
+
+.record-card h3 {
+    color: var(--gold);
+    margin-bottom: 10px;
+}
+
+.record-card button {
+    margin-top: 12px;
+}
+
+.record-card p {
+    margin: 7px 0;
+    line-height: 1.6;
+}
+
+.empty-message {
+    text-align: center;
+    padding: 30px;
+    opacity: .8;
+}
+
+/* Breathing animation */
+
+.breathing-card {
+    text-align: center;
+}
+
+.breathing-circle {
+    width: 180px;
+    height: 180px;
+    margin: 35px auto;
+    border-radius: 50%;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    background: radial-gradient(circle, #d7c17e, #0b7552);
+    border: 3px solid var(--gold);
+    box-shadow: 0 0 40px rgba(228,196,119,.4);
+    transition: transform 4s ease-in-out;
+}
+
+.breathing-circle span {
+    color: #fff;
+    font-size: 20px;
+    font-weight: bold;
+}
+
+.breathing-circle.inhale {
+    transform: scale(1.35);
+}
+
+.breathing-circle.exhale {
+    transform: scale(.85);
+}
+
+/* Footer */
+
+footer {
+    padding: 30px 15px;
+    background: rgba(0,15,12,.9);
+    border-top: 1px solid var(--gold);
+    text-align: center;
+    color: #e8e0c9;
+    line-height: 2;
+}
+
+/* Rose and gold themes */
+
+body.theme-rose {
+    --green: #663448;
+    --dark: #291520;
+    --gold: #f0c2a1;
+    --glass: rgba(76,31,51,.86);
+    background: linear-gradient(135deg,#210d20,#6c2948,#261321);
+}
+
+body.theme-gold {
+    --green: #63501c;
+    --dark: #211b0b;
+    --gold: #ffe6a1;
+    --glass: rgba(75,58,18,.86);
+    background: linear-gradient(135deg,#171407,#65501c,#201807);
+}
+
+/* Mobile */
+
+@media(max-width: 750px) {
+    .navbar {
+        flex-wrap: wrap;
+    }
+
+    .menu-toggle {
+        display: block;
+    }
+
+    nav {
+        display: none;
+        width: 100%;
+        flex-direction: column;
+        align-items: flex-start;
+        padding: 15px 0;
+    }
+
+    nav.show {
+        display: flex;
+    }
+
+    .hero {
+        min-height: 520px;
+        padding: 65px 7%;
+    }
+
+    .features-section, .page-container {
+        padding: 40px 5%;
+    }
+
+    .feature-grid, .stats-grid {
+        grid-template-columns: 1fr;
+    }
+
+    .hero-buttons {
+        flex-direction: column;
+        align-items: flex-start;
+    }
+
+    .breathing-circle {
+        width: 150px;
+        height: 150px;
+    }
+}

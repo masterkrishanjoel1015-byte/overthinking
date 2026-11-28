@@ -1,0 +1,72 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Settings</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<header class="navbar">
+    <div class="logo">⚙️ Settings</div>
+    <nav>
+        <a href="dashboard.html">Dashboard</a>
+        <a href="index.html">Home</a>
+    </nav>
+</header>
+
+<main class="page-container">
+    <div class="content-card">
+        <h1>Personal Settings 🌸</h1>
+
+        <h3>Account Information</h3>
+        <p id="settingsName"></p>
+        <p id="settingsEmail"></p>
+
+        <hr>
+
+        <h3>Appearance</h3>
+        <label>Choose Your Theme</label>
+        <select id="themeChoice" onchange="changeTheme(this.value)">
+            <option value="emerald">Emerald Galaxy</option>
+            <option value="rose">Rose Galaxy</option>
+            <option value="gold">Golden Universe</option>
+            
+
+
+
+            
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+        </select>
+
+        <hr>
+
+        <h3>Account Management</h3>
+        <button class="outline-button" onclick="logoutUser()">
+            Logout
+        </button>
+
+        <button class="danger-button" onclick="deleteAccount()">
+            Delete My Account
+        </button>
+    </div>
+</main>
+
+<script src="script.js"></script>
+</body>
+</html>
