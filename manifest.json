@@ -1,0 +1,26 @@
+
+{
+  "name": "Overthinking Helper",
+  "short_name": "Overthinking",
+  "description": "Your personal peaceful space for journaling, mindfulness and relaxation.",
+  "start_url": "./index.html",
+  "scope": "./",
+  "display": "standalone",
+  "orientation": "portrait",
+  "background_color": "#001b18",
+  "theme_color": "#001b18",
+  "icons": [
+    {
+      "src": "./icon-192.png",
+      "sizes": "192x192",
+      "type": "image/png",
+      "purpose": "any"
+    },
+    {
+      "src": "./icon-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "any"
+    }
+  ]
+}
