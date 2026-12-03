@@ -1,0 +1,52 @@
+
+const CACHE_NAME = "overthinking-helper-v1";
+
+// Install service worker
+self.addEventListener("install", event => {
+    self.skipWaiting();
+});
+
+// Activate service worker
+self.addEventListener("activate", event => {
+    event.waitUntil(
+        self.clients.claim()
+    );
+});
+
+// Handle website requests
+self.addEventListener("fetch", event => {
+
+    if (event.request.method !== "GET") {
+        return;
+    }
+
+    event.respondWith(
+        fetch(event.request)
+            .then(response => {
+
+                if (response.ok &&
+                    new URL(event.request.url).origin === self.location.origin) {
+
+                    const copy = response.clone();
+
+                    caches.open(CACHE_NAME).then(cache => {
+                        cache.put(event.request, copy);
+                    });
+                }
+
+                return response;
+            })
+            .catch(async () => {
+                const cached = await caches.match(event.request);
+
+                if (cached) {
+                    return cached;
+                }
+
+                return new Response(
+                    "You are offline. Please reconnect to the internet.",
+                    { status: 503 }
+                );
+            })
+    );
+});
