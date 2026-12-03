@@ -861,3 +861,19 @@ document.addEventListener("DOMContentLoaded", function() {
     }
 
 });
+
+// ======================================
+// OVERTHINKING HELPER - PWA REGISTRATION
+// ======================================
+
+if ("serviceWorker" in navigator) {
+    window.addEventListener("load", () => {
+        navigator.serviceWorker.register("./service-worker.js")
+            .then(registration => {
+                console.log("Overthinking Helper App Ready!");
+            })
+            .catch(error => {
+                console.error("Service Worker Error:", error);
+            });
+    });
+}
